@@ -202,6 +202,7 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 \
 - 每次 `exec` 新建连接，未做连接复用（局域网下约 50ms）
 - 隧道随 MCP 进程生命周期，连接器重连即断开
 - `remote` 反向转发需要服务端 sshd 配置 `GatewayPorts`
+- 通过 npm 启动器首次运行时，需从 GitHub Releases 下载约 5–6 MB 的二进制并校验 SHA256；启动器下载超时为 120 秒，低于约 50 KB/s 的链路会失败。此时可手动下载对应文件，放到 `~/.vm-mcp-go/1.4.1-<文件名>` 后重启即可
 
 ## 项目来源
 
