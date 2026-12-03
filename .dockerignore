@@ -1,0 +1,7 @@
+release/
+dist/
+*.exe
+tests/
+.git/
+.github/
+*.mjs

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhiliaoya/vm-mcp-go",
+  "title": "VM MCP (vm-mcp-go)",
+  "description": "Zero-dependency SSH/SFTP/port-forwarding MCP server for remote Linux. Single static binary, no OpenSSH required, works on Windows, Linux and macOS. Passwords are prompted at connect time and never persisted.",
+  "version": "1.3.0",
+  "repository": {
+    "url": "https://github.com/zhiliaoya/vm-mcp-go",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/zhiliaoya/vm-mcp-go:1.3.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

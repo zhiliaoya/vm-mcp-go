@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "activeSession": "vm-ubuntu",
+  "sessions": {
+    "vm-ubuntu": {
+      "mode": "ssh",
+      "host": "10.10.10.10",
+      "port": 22,
+      "user": "zly",
+      "workdir": "/home/zly",
+      "auth": {
+        "type": "key",
+        "keyPath": "C:\\Users\\yourname\\.ssh\\vm_ed25519"
+      }
+    },
+    "vm-other": {
+      "mode": "ssh",
+      "host": "192.168.1.50",
+      "port": 22,
+      "user": "ubuntu",
+      "workdir": "/srv/app",
+      "auth": {
+        "type": "password"
+      }
+    }
+  }
+}
