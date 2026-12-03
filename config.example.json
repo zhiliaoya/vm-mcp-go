@@ -4,10 +4,10 @@
   "sessions": {
     "vm-ubuntu": {
       "mode": "ssh",
-      "host": "10.10.10.10",
+      "host": "192.168.1.10",
       "port": 22,
-      "user": "zly",
-      "workdir": "/home/zly",
+      "user": "yourname",
+      "workdir": "/home/yourname",
       "auth": {
         "type": "key",
         "keyPath": "C:\\Users\\yourname\\.ssh\\vm_ed25519"

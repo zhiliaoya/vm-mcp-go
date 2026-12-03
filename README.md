@@ -61,11 +61,11 @@ Unix 上需要 `chmod +x`。
 {
   "name": "vm-ubuntu",
   "mode": "ssh",
-  "host": "10.10.10.10",
+  "host": "192.168.1.10",
   "port": 22,
-  "user": "zly",
+  "user": "yourname",
   "auth": { "type": "key", "keyPath": "C:\\Users\\you\\.ssh\\vm_ed25519" },
-  "workdir": "/home/zly"
+  "workdir": "/home/yourname"
 }
 ```
 
@@ -82,9 +82,9 @@ Unix 上需要 `chmod +x`。
   "sessions": {
     "vm-ubuntu": {
       "mode": "ssh",
-      "host": "10.10.10.10",
+      "host": "192.168.1.10",
       "port": 22,
-      "user": "zly",
+      "user": "yourname",
       "auth": { "type": "key", "keyPath": "C:\\Users\\you\\.ssh\\vm_ed25519" },
       "workdir": "/srv/app"
     }
@@ -156,7 +156,7 @@ tunnel_open { type: "dynamic", localPort: 1080 }
 多会话时可以按调用指定，不用切换活动会话：
 
 ```text
-exec { session: "vm-attacker", command: "nmap -sT -Pn -p 22 10.10.10.10" }
+exec { session: "vm-staging", command: "docker compose ps" }
 ```
 
 ## 平台差异

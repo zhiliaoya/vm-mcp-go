@@ -19,7 +19,7 @@ import (
 )
 
 // version 可通过 -ldflags "-X main.version=..." 注入
-var version = "1.4.0"
+var version = "1.4.1"
 
 type tool struct {
 	Name        string         `json:"name"`

@@ -17,4 +17,4 @@ bundle/
 *.mcpb
 mcpb.sha256
 release-notes.md
-_tmp_bundle.zip
+_tmp_bundle.zipSHA256SUMS

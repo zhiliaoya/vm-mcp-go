@@ -1,6 +1,6 @@
 {
   "name": "vm-mcp-go",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Zero-dependency SSH/SFTP/tunnel MCP server for remote Linux. Downloads the matching static binary from GitHub Releases on first run.",
   "bin": {
     "vm-mcp-go": "bin/vm-mcp-go.js"
