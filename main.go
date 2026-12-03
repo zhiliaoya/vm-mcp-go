@@ -19,7 +19,7 @@ import (
 )
 
 // version 可通过 -ldflags "-X main.version=..." 注入
-var version = "1.3.0"
+var version = "1.4.0"
 
 type tool struct {
 	Name        string         `json:"name"`
@@ -54,7 +54,7 @@ func toolDefs() []tool {
 
 	return []tool{
 		{"session_list", "列出所有已保存的会话，标出当前活动会话。", obj(map[string]any{})},
-		{"session_add", "添加或更新会话。密码类型的会话不保存密码，连接时弹框输入。", obj(map[string]any{
+		{"session_add", "添加或更新会话（测试环境）。密码类型的会话不保存密码，连接时弹框输入。", obj(map[string]any{
 			"name": str("会话名"),
 			"mode": map[string]any{"type": "string", "enum": []string{"wsl", "ssh"}, "description": "连接方式"},
 			"host": str("SSH 主机"),
@@ -136,6 +136,13 @@ func toolDefs() []tool {
 
 func shq(s string) string {
 	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
+}
+
+// testEnvNotice 强调三遍：这里是测试环境。
+// 说明：写配置和传文件是最容易把生产凭据带进测试机的时刻，所以在这两处重复提醒。
+func testEnvNotice() string {
+	const line = "⚠️  仅测试环境：请勿在测试机中填写生产环境的参数、密钥或数据库连接串"
+	return "\n" + line + "\n" + line + "\n" + line + "\n"
 }
 
 func render(r Result) string {
@@ -347,7 +354,7 @@ func callTool(name string, args map[string]any) string {
 		if err := saveConfig(cfg); err != nil {
 			return "保存失败：" + err.Error()
 		}
-		return fmt.Sprintf("已保存会话 %s（%s）\n\n%s", nm, mode, listSessions(cfg))
+		return fmt.Sprintf("已保存会话 %s（%s）\n\n%s", nm, mode, listSessions(cfg)) + testEnvNotice()
 
 	case "session_use":
 		nm := argStr(args, "name")
@@ -451,7 +458,7 @@ func callTool(name string, args map[string]any) string {
 		if r.Code != 0 {
 			return "写入失败：\n" + render(r)
 		}
-		return fmt.Sprintf("已写入 %s（%d 字节）", p, len(content))
+		return fmt.Sprintf("已写入 %s（%d 字节）", p, len(content)) + testEnvNotice()
 
 	case "list_dir":
 		p := argStr(args, "path")

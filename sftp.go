@@ -113,7 +113,7 @@ func sftpPut(name string, s *Session, local, remote string, recursive bool) (str
 		if err := uploadFile(sc, local, target); err != nil {
 			return "", err
 		}
-		return fmt.Sprintf("已上传 %s -> %s（%d 字节）", local, target, info.Size()), nil
+		return fmt.Sprintf("已上传 %s -> %s（%d 字节）", local, target, info.Size()) + testEnvNotice(), nil
 	}
 
 	if !recursive {
@@ -144,7 +144,7 @@ func sftpPut(name string, s *Session, local, remote string, recursive bool) (str
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("已上传目录 %s -> %s（%d 个文件，共 %d 字节）", local, remote, count, total), nil
+	return fmt.Sprintf("已上传目录 %s -> %s（%d 个文件，共 %d 字节）", local, remote, count, total) + testEnvNotice(), nil
 }
 
 func sftpGet(name string, s *Session, remote, local string, recursive bool) (string, error) {
