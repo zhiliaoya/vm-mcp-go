@@ -62,7 +62,10 @@ curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/down
   | tar xz mcp-publisher
 sudo mv mcp-publisher /usr/local/bin/
 
-# Windows：下载 mcp-publisher_windows_amd64.zip 解压即可
+# Windows：资产是 .tar.gz 不是 .zip
+gh release download --repo modelcontextprotocol/registry \
+  --pattern "mcp-publisher_windows_amd64.tar.gz" --output mcp-publisher.tar.gz
+tar -xzf mcp-publisher.tar.gz
 ```
 
 > 也可以直接用仓库里的 GitHub Actions：打一个 `v1.3.0` 标签，CI 会自动跑完
@@ -93,6 +96,8 @@ curl "https://registry.modelcontextprotocol.io/v0/servers?search=vm-mcp-go"
 | `package not found` | 镜像没推成功，或仓库不是 Public |
 | `annotation mismatch` | Dockerfile 里的 label 和 `server.json` 的 name 不一致 |
 | `version mismatch` | 镜像 tag、`server.json` 的 version 要一致 |
+| `expected length <= 100 ... body.description` | `description` 超过 100 字符，注册表 schema 限制（`long_description` 不受限） |
+| `mcp-publisher` 的 Windows 资产下载 404 | 资产名是 `.tar.gz` 而非 `.zip` |
 
 ---
 
