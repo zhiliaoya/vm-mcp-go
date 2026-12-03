@@ -98,6 +98,7 @@ curl "https://registry.modelcontextprotocol.io/v0/servers?search=vm-mcp-go"
 | `version mismatch` | 镜像 tag、`server.json` 的 version 要一致 |
 | `expected length <= 100 ... body.description` | `description` 超过 100 字符，注册表 schema 限制（`long_description` 不受限） |
 | `mcp-publisher` 的 Windows 资产下载 404 | 资产名是 `.tar.gz` 而非 `.zip` |
+| `publish` 返回 401 `Invalid or expired Registry JWT token` | JWT 有效期很短，重新跑一次 `mcp-publisher login github` 再 publish |
 
 ---
 
