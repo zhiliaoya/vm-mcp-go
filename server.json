@@ -3,7 +3,7 @@
   "name": "io.github.zhiliaoya/vm-mcp-go",
   "title": "VM MCP (vm-mcp-go)",
   "description": "Zero-dependency SSH/SFTP/tunnel MCP server for remote Linux. No OpenSSH needed.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "repository": {
     "url": "https://github.com/zhiliaoya/vm-mcp-go",
     "source": "github"
@@ -11,8 +11,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/zhiliaoya/vm-mcp-go/releases/download/v1.4.0/vm-mcp-go-1.4.0.mcpb",
-      "fileSha256": "12ecc160694b3982ddc5e23f55244e4927fbde051b974188f12cbb629cfbf7d9",
+      "identifier": "https://github.com/zhiliaoya/vm-mcp-go/releases/download/v1.4.1/vm-mcp-go-1.4.1.mcpb",
+      "fileSha256": "d7bf3d3ffb41b62520af6d53b0f8f5d2fdfc75730e73ce5f47a36c4eddf0f61c",
       "transport": {
         "type": "stdio"
       }
